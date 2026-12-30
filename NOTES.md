@@ -45,11 +45,44 @@ pictures, run 2 had 2, run 3 (the fire lighter) had none.
 
 ## Lessons for the skill
 
-- `sdkconfigs/release` from First Light switched `CONFIG_FREERTOS_USE_TRACE_FACILITY` off, and with it the stall
-  detector. An `sdkconfig_tanmatsu-release` that exists wins over the changed fragment: remove it and build again.
-  Look for `watch_task` in the ELF. (PC only.)
+Release (`port-game` `references/release.md`):
 
-- The launcher's boot picture can be had without pax: runs of 10 colours are 19 KB.
+- **Most `sdkconfigs/release` files still switch the stall detector off.** `CONFIG_FREERTOS_USE_TRACE_FACILITY` is
+  "not set" in 87 of the 93 local checkouts that name it (copies and worktrees included, some may be behind their
+  origin); 56 of the 87 call `tpk_crashlog_watch()` in `main/` or `components/`, which is then an empty function.
+  First Light 1.0.0 is one. Check a build with `riscv32-esp-elf-nm application.elf | grep watch_task`. After the
+  change, remove `sdkconfig_<device>-release` and build again: the old one wins over the fragment.
+  Source: `sdkconfigs/release`; `port-kit/components/tpk_crashlog/src/tpk_crashlog.c`. Badge: no, ELF only.
+- **badge-bsp links bmi270 (BSD-3-Clause, Bosch Sensortec), and its notice must go with the binary.** 52 of 92 local
+  `metadata/LICENSE` files do not name it. Only this app's linker map was read, not theirs.
+  Source: `tools/mklicense.sh`, `managed_components/nicolaielectronics__bmi270/LICENSE`. Badge: no.
+- **CI attaches only what CI builds.** The song is not in git, so the GitHub release first had the `.bin` alone.
+  Attach such a file by hand after the tag's run (`gh release upload`), and say in the README where it goes. Badge: no.
+- **The README must name `make badgelink` before `make install`.** In a fresh clone `make install` stops at
+  `cd: badgelink/tools: No such file or directory`. First Light's README has the same gap. Badge: no.
+- **Start the SD log only when logging is compiled in**: `if (disk && CONFIG_LOG_MAXIMUM_LEVEL > 0)`. A release build
+  otherwise makes a folder with empty log files on the player's card. Source: `main/main.c`, `app_main()`. Badge: no.
+- **A reviewer told "read only" still ran a script that writes** (`tools/mklicense.sh`, the same bytes by luck). Give
+  review agents a copy of the project. Badge: no.
+
+Testing with nobody at the badge (`tanmatsu` `references/unattended.md`):
+
+- **A release build can prove its speed with no console**: `autorun.txt` with `shot` makes the app save the panel's
+  picture of its end card, which has the measured pictures a second, to the SD card. The app's file times are UTC,
+  those of `badgelink fs upload` are local. Source: `main/main.c`, `shot_save()`. Badge: yes.
+- **Do not put a bare `failed` in `console_read`'s `until`.** It matched "0 failed" in a normal line and stopped the
+  reading after 33 s of a 209 s run. Use `AUTORUN done|panic|Guru|abort\(`. Badge: yes.
+
+Demos and software 3D:
+
+- From 9 late pictures of 6261 to 0 of 6266: the white flash on both cores (it was one core, and falls on the
+  heaviest pictures, the cuts), the badge's screen drawn before the face behind it, hills to 60 and not 76 away, one
+  flame and three beams fewer, a texture made at the start and not in the film (that scene's slowest picture went from
+  53.1 to 21.5 ms). They were changed together: only the last one has a number of its own. Badge: yes.
+- PC milliseconds times 50 to 65 were the badge's here, 75 in First Light: measure the factor for each project.
+  Badge: yes.
+- The launcher's boot picture can be had without pax: runs of 10 colours are 19 KB. Badge: yes.
 - An additive texture for flames needs a shape: subtract a table from the fire's heat, not from its colour.
 - A sky as "distance under the horizon" must be linear in x and y (`-d.y` of the pixel's direction). As a
-  horizon line it divides by the cosine of the roll and overflows at a quarter turn.
+  horizon line it divides by the cosine of the roll and overflows at a quarter turn. Found by UBSan on the PC.
+- YouTube chapters must be 10 seconds or longer (YouTube help, answer 9884579).
