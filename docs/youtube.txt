@@ -1,0 +1,40 @@
+TITLE
+
+Pixel Heartbeat - a demo for the Tanmatsu badge (ESP32-P4, no GPU)
+
+
+DESCRIPTION
+
+Tanmatsu brings the fire back. Pixel Heartbeat is a demoscene demo for the Tanmatsu badge: three and a half minutes of old game memories, in 3D, set to the song "Pixel Heartbeat" by NURDBOT feat. the_JinX.
+
+It starts the way the badge starts, with the launcher's own boot picture and its messages, now on the beat. Then the messages get strange, and on the first drums the camera flies into the picture and over its mountains. After that each scene follows the words of the song.
+
+In it: a tiled 3D renderer with a depth buffer, voxel figures, neon lines with glow, glass, a Doom-style fire, plasma, a rotozoomer, a tunnel, copper bars, a twister, a bouncing ball, warps and glitches. The pictures come from code. The song is a file.
+
+The hardware is an ESP32-P4: two cores at 360 MHz, no GPU. The demo draws 400x240 pictures, scaled to the badge's 800x480 screen, at 30 pictures a second. Measured on the badge: none of the film's 6266 pictures came late.
+
+This video is the film as the same code draws it on a PC, at the size of the badge's screen.
+
+0:00 Boot
+0:10 Into the picture
+0:30 Dusty cartridges
+0:40 The 8-bit adventures
+0:50 CRT flicker
+1:00 Wake the ghost
+1:10 Tanmatsu brings the fire back
+1:30 Side-scrolling levels
+1:40 The secret mystery
+1:50 Save points
+2:00 The ghost again
+2:10 Second chorus
+2:30 No more cables
+2:35 A thousand different doors, the arcade
+2:50 Last chorus
+3:10 Hold the magic
+3:25 The electric calm
+
+Song: "Pixel Heartbeat" by NURDBOT feat. the_JinX (made with AI)
+Boot picture: from the Tanmatsu launcher by Nicolai Electronics (MIT)
+Demo made by Anne Jan Brouwer with Claude.
+
+#demoscene #tanmatsu #esp32 #esp32p4 #badgeteam #synthwave #retrogaming
