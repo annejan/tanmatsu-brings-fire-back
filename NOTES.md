@@ -4,6 +4,10 @@
 
 - The film is complete: 29 scenes after the boot part, 209 s. The desktop player, the badge app, the icons and the
   metadata are there.
+- Release 1.0.0: tag v1.0.0 on 0f42734. The binary that GitHub Actions built for it was installed on the badge and
+  started once. The build of `main` just before it (the same code) played the whole film: 30.0 pictures a second on the
+  end card, and the owner watched it with the sound on.
+- The store entry is https://github.com/Nicolai-Electronics/app-repository/pull/442 (open on 2026-12-30).
 - The badge build is 849 KB (14 pages of AppFS). What the badge measured is under "Measured on the badge".
 - `music.wav` must go next to the binary in an app repository package (`external_only`, `assets`).
 
@@ -40,6 +44,10 @@ pictures, run 2 had 2, run 3 (the fire lighter) had none.
 - The hills are drawn from near to far: the depth buffer then drops the hidden ones.
 
 ## Lessons for the skill
+
+- `sdkconfigs/release` from First Light switched `CONFIG_FREERTOS_USE_TRACE_FACILITY` off, and with it the stall
+  detector. An `sdkconfig_tanmatsu-release` that exists wins over the changed fragment: remove it and build again.
+  Look for `watch_task` in the ELF. (PC only.)
 
 - The launcher's boot picture can be had without pax: runs of 10 colours are 19 KB.
 - An additive texture for flames needs a shape: subtract a table from the fire's heat, not from its colour.
