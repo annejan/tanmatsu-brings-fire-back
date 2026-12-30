@@ -31,7 +31,7 @@ pictures, run 2 had 2, run 3 (the fire lighter) had none.
 
 - What helped: `white()` on both cores, the badge's screen drawn before its face, hills to 60 and not 76 away,
   the last scene's texture made at the start.
-- Volume was 0 in all of these runs: nobody has listened to it on the badge yet.
+- Volume was 0 in all of these runs. After them the owner played it with the sound on: good.
 
 ## Speed
 

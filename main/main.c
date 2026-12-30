@@ -334,7 +334,7 @@ void app_main(void) {
     const bsp_configuration_t cfg = {.display = {.requested_color_format = BSP_DISPLAY_COLOR_FORMAT_16_565RGB, .num_fbs = 2}};
     if ((r = bsp_device_initialize(&cfg)) != ESP_OK) { ESP_LOGE(TAG, "BSP: %s", esp_err_to_name(r)); return; }
     bool disk = false; for (int i = 0; i < 3 && !disk; i++) { disk = bsp_storage_mount(BSP_STORAGE_TYPE_SDCARD, "/sd") == ESP_OK; if (!disk) vTaskDelay(pdMS_TO_TICKS(300)); }
-    if (disk) { mkdir(DATA_DIR, 0777); tpk_sdlog_start(DATA_DIR "/log.txt", DATA_DIR "/log.old.txt"); }
+    if (disk && CONFIG_LOG_MAXIMUM_LEVEL > 0) { mkdir(DATA_DIR, 0777); tpk_sdlog_start(DATA_DIR "/log.txt", DATA_DIR "/log.old.txt"); }
     char elf[17]; esp_app_get_elf_sha256(elf, sizeof elf); ESP_LOGI(TAG, "Pixel Heartbeat %s, ELF %s, card %d", esp_app_get_description()->version, elf, disk);
     tpk_crashlog_report(); tpk_sdlog_flush();
     if (crashed) { tpk_sdlog_stop(); bsp_device_restart_to_launcher(); return; }

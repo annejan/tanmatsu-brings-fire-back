@@ -12,7 +12,7 @@
     "64x64": "icon64.png"
   },
   "author": "Anne Jan Brouwer",
-  "license_type": "MIT AND BSD-2-Clause",
+  "license_type": "MIT AND BSD-2-Clause AND BSD-3-Clause AND Apache-2.0 AND CC0-1.0",
   "license_file": "LICENSE",
   "application": [
     {
